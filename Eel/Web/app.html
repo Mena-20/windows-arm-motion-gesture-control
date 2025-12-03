@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Decision Tree App</title>
+    <script type="text/javascript" src="/eel.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Decision Tree Prediction</h2>
+
+<input id="v1" type="text" placeholder="Sepal length (cm)"><br>
+<input id="v2" type="text" placeholder="Sepal width (cm)"><br>
+<input id="v3" type="text" placeholder="Petal length (cm)"><br>
+<input id="v4" type="text" placeholder="Petal width (cm)"><br>
+
+
+<button onclick="predict()">Predict</button>
+
+<p id="msg"></p>
+
+<script>
+async function predict() {
+    let val1 = document.getElementById("v1").value;
+    let val2 = document.getElementById("v2").value;
+    let val3 = document.getElementById("v3").value;
+    let val4 = document.getElementById("v4").value;
+
+    let result = await eel.run_prediction(val1, val2, val3, val4)();
+
+    document.getElementById("msg").innerText = result[1];
+}
+</script>
+
+<script src="/eel.js"></script>
+<script src="main.js"></script>
+
+</body>
+</html>

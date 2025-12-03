@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="text/javascript" src="/eel.js"></script>
+</head>
+<body>
+
+<h2>Create Account</h2>
+
+<input id="username" type="text" placeholder="Username"><br>
+<input id="email" type="text" placeholder="Email"><br>
+<input id="password" type="password" placeholder="Password"><br>
+
+<button onclick="signup()">Sign Up</button>
+
+<p>Already have an account? <a href="login.html">Login</a></p>
+
+<p id="msg"></p>
+
+<script>
+async function signup() {
+    let user = document.getElementById("username").value;
+    let email = document.getElementById("email").value;
+    let pass = document.getElementById("password").value;
+
+    let result = await eel.attempt_signup(user, email, pass)();
+
+    if (result[0]) {
+        window.location.href = "login.html";
+    } else {
+        document.getElementById("msg").innerText = result[1];
+    }
+}
+</script>
+
+</body>
+</html>
